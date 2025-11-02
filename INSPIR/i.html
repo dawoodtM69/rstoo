@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://static.readdy.ai/static/e.js"></script>
+    <link rel="icon" href="download.png" type="image/x-icon">
+ <!-- Tailwind green for tab color -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Veg Outlet - Fresh Vegetarian Cuisine</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#10b981',
+secondary: '#f59e0b'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+.hero-bg {
+background-image: url('https://readdy.ai/api/search-image?query=Rustic%20dark%20wooden%20table%20with%20cast%20iron%20pan%20filled%20with%20colorful%20lentil%20curry%20garnished%20with%20fresh%20herbs%2C%20surrounded%20by%20wooden%20utensils%2C%20linen%20napkins%2C%20and%20fresh%20parsley%2C%20warm%20ambient%20lighting%2C%20professional%20food%20photography%20style%2C%20left%20side%20with%20subtle%20gradient%20to%20dark%20background%20for%20text%20overlay&width=1920&height=1080&seq=hero001&orientation=landscape');
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}
+.fade-in {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-in.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.notification {
+position: fixed;
+top: 20px;
+right: 20px;
+background: #10b981;
+color: white;
+padding: 1rem 1.5rem;
+border-radius: 8px;
+z-index: 1000;
+transform: translateX(100%);
+transition: transform 0.3s ease;
+}
+.notification.show {
+transform: translateX(0);
+}
+</style>
+</head>
+<body class="bg-white">
+<div class="notification" id="notification" style="right: 2px;"></div>
+<header class="fixed top-0 w-full bg-gray-900 bg-opacity-95 backdrop-blur-sm z-50">
+<div class="px-6 py-4">
+<div class="flex items-center justify-between">
+<nav class="hidden md:flex items-center space-x-8">
+<a href="#home" class="text-white hover:text-primary transition-colors">Home</a>
+<a href="#menu" class="text-white hover:text-primary transition-colors">Order</a>
+<a href="#contact" class="text-white hover:text-primary transition-colors">Contact Us</a>
+</nav>
+<div class="flex items-center space-x-2">
+<span class="text-white font-['Pacifico'] text-2xl">Veg</span>
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-leaf-line text-primary text-xl"></i>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<button class="md:hidden text-white hover:text-primary transition-colors p-2" id="mobileMenuBtn">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-menu-line text-xl" id="mobileMenuIcon"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="fixed top-0 right-0 h-full w-80 bg-gray-900 transform translate-x-full transition-transform duration-300 ease-in-out z-60" id="mobileMenu">
+<div class="p-6">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center space-x-2">
+<span class="text-white font-['Pacifico'] text-2xl">Veg</span>
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-leaf-line text-primary text-xl"></i>
+</div>
+</div>
+<button class="text-white" id="closeMobileMenu">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-close-line text-xl"></i>
+</div>
+</button>
+</div>
+<nav class="flex flex-col space-y-6">
+<a href="#home" class="text-white hover:text-primary transition-colors text-lg mobile-nav-link">Home</a>
+<a href="#menu" class="text-white hover:text-primary transition-colors text-lg mobile-nav-link">Order</a>
+<a href="#contact" class="text-white hover:text-primary transition-colors text-lg mobile-nav-link">Contact Us</a>
+</nav>
+</div>
+</div>
+<div class="fixed inset-0 bg-black bg-opacity-50 z-40 opacity-0 pointer-events-none transition-opacity duration-300" id="mobileMenuOverlay"></div>
+</header>
+</修改前>
+<section id="home" class="hero-bg min-h-screen flex items-center relative">
+<div class="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/80 to-transparent"></div>
+<div class="relative z-10 w-full px-6">
+<div class="max-w-7xl mx-auto">
+<div class="max-w-xl">
+<h1 class="text-5xl md:text-6xl font-bold text-white mb-8 leading-tight">
+Healthy Veg<br>Outlet
+</h1>
+<div class="flex flex-col sm:flex-row gap-4 mb-8">
+<div class="relative">
+<button class="bg-primary text-white px-6 py-3 !rounded-button whitespace-nowrap flex items-center gap-2" id="contactBtn">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-phone-line"></i>
+</div>
+Contact Us
+</button>
+</div>
+<div class="relative flex-1 max-w-md">
+<input type="text" placeholder="Search for dishes..." class="w-full pl-4 pr-12 py-3 border-none bg-white !rounded-button text-sm" id="searchInput">
+<button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-secondary" id="searchBtn">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-search-line"></i>
+</div>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-6 text-white">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-bold">1M+</span>
+<span class="text-sm opacity-80">Happy Customers</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex">
+<i class="ri-star-fill text-secondary"></i>
+<i class="ri-star-fill text-secondary"></i>
+<i class="ri-star-fill text-secondary"></i>
+<i class="ri-star-fill text-secondary"></i>
+<i class="ri-star-half-fill text-secondary"></i>
+</div>
+<span class="text-sm">4.5 Star Rating</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+<div class="bg-white p-6 !rounded-button text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer category-card" data-category="sandwich">
+<div class="w-16 h-16 mx-auto mb-4 bg-gray-100 !rounded-button overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Fresh%20gourmet%20vegetarian%20sandwich%20with%20avocado%20lettuce%20tomato%20and%20sprouts%20on%20artisan%20bread%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=200&height=200&seq=sandwich001&orientation=squarish" alt="Sandwich" class="w-full h-full object-cover object-top">
+</div>
+<h3 class="font-semibold mb-2">Sandwich</h3>
+<p class="text-sm text-gray-600 mb-3">Ready in 8 mins</p>
+<button class="text-primary text-sm font-medium whitespace-nowrap">Click Here</button>
+</div>
+<div class="bg-white p-6 !rounded-button text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer category-card" data-category="pizza">
+<div class="w-16 h-16 mx-auto mb-4 bg-gray-100 !rounded-button overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Artisan%20vegetarian%20pizza%20with%20fresh%20vegetables%20bell%20peppers%20mushrooms%20olives%20and%20cheese%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=200&height=200&seq=pizza001&orientation=squarish" alt="Pizza" class="w-full h-full object-cover object-top">
+</div>
+<h3 class="font-semibold mb-2">Pizza</h3>
+<p class="text-sm text-gray-600 mb-3">Ready in 15 mins</p>
+<button class="text-primary text-sm font-medium whitespace-nowrap">Click Here</button>
+</div>
+<div class="bg-white p-6 !rounded-button text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer category-card" data-category="biryani">
+<div class="w-16 h-16 mx-auto mb-4 bg-gray-100 !rounded-button overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Aromatic%20vegetable%20biryani%20with%20basmati%20rice%20colorful%20vegetables%20and%20fragrant%20spices%20in%20traditional%20serving%20bowl%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=200&height=200&seq=biryani001&orientation=squarish" alt="Biryani" class="w-full h-full object-cover object-top">
+</div>
+<h3 class="font-semibold mb-2">Biryani</h3>
+<p class="text-sm text-gray-600 mb-3">Ready in 20 mins</p>
+<button class="text-primary text-sm font-medium whitespace-nowrap">Click Here</button>
+</div>
+<div class="bg-white p-6 !rounded-button text-center shadow-sm hover:shadow-md transition-shadow cursor-pointer category-card" data-category="burger">
+<div class="w-16 h-16 mx-auto mb-4 bg-gray-100 !rounded-button overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Gourmet%20vegetarian%20burger%20with%20plant-based%20patty%20fresh%20lettuce%20tomato%20and%20avocado%20on%20sesame%20bun%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=200&height=200&seq=burger001&orientation=squarish" alt="Burger" class="w-full h-full object-cover object-top">
+</div>
+<h3 class="font-semibold mb-2">Burger</h3>
+<p class="text-sm text-gray-600 mb-3">Ready in 12 mins</p>
+<button class="text-primary text-sm font-medium whitespace-nowrap">Click Here</button>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid lg:grid-cols-2 gap-12 items-center">
+<div class="fade-in">
+<h2 class="text-4xl font-bold text-gray-900 mb-6">About Our Healthy Mission</h2>
+<p class="text-lg text-gray-600 mb-6">
+At Healthy Veg Outlet, we believe that eating healthy shouldn't mean compromising on taste. Our mission is to provide fresh, nutritious, and delicious vegetarian meals that nourish your body and delight your senses.
+</p>
+<p class="text-gray-600 mb-8">
+We source the finest organic ingredients from local farmers and prepare each dish with love and care. Our commitment to sustainability extends beyond our ingredients to our packaging and operations, ensuring we leave a positive impact on our planet.
+</p>
+<div class="grid grid-cols-2 gap-6">
+<div class="text-center">
+<div class="text-3xl font-bold text-primary mb-2">100%</div>
+<div class="text-sm text-gray-600">Organic Ingredients</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold text-primary mb-2">50+</div>
+<div class="text-sm text-gray-600">Healthy Recipes</div>
+</div>
+</div>
+</div>
+<div class="fade-in">
+<img src="https://readdy.ai/api/search-image?query=Modern%20bright%20kitchen%20with%20fresh%20organic%20vegetables%20colorful%20produce%20and%20cooking%20ingredients%20arranged%20beautifully%2C%20natural%20lighting%2C%20clean%20minimalist%20style%2C%20professional%20food%20photography&width=600&height=500&seq=about001&orientation=landscape" alt="Fresh Ingredients" class="w-full h-auto !rounded-button object-cover object-top">
+</div>
+</div>
+</div>
+</section>
+<section id="menu" class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12 fade-in">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Featured Menu</h2>
+<p class="text-lg text-gray-600">Discover our most popular healthy vegetarian dishes</p>
+</div>
+<div class="flex flex-wrap justify-center gap-4 mb-12">
+<button class="px-6 py-2 bg-primary text-white !rounded-button whitespace-nowrap filter-btn active" data-filter="all">All Items</button>
+<button class="px-6 py-2 bg-white text-gray-700 !rounded-button whitespace-nowrap filter-btn" data-filter="sandwich">Sandwiches</button>
+<button class="px-6 py-2 bg-white text-gray-700 !rounded-button whitespace-nowrap filter-btn" data-filter="pizza">Pizzas</button>
+<button class="px-6 py-2 bg-white text-gray-700 !rounded-button whitespace-nowrap filter-btn" data-filter="biryani">Biryani</button>
+<button class="px-6 py-2 bg-white text-gray-700 !rounded-button whitespace-nowrap filter-btn" data-filter="burger">Burgers</button>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+<div class="bg-white !rounded-button shadow-sm hover:shadow-md transition-shadow menu-item" data-category="sandwich">
+<img src="https://readdy.ai/api/search-image?query=Artisan%20avocado%20toast%20sandwich%20with%20fresh%20greens%20sprouts%20and%20tomatoes%20on%20multigrain%20bread%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=400&height=300&seq=menu001&orientation=landscape" alt="Avocado Club Sandwich" class="w-full h-48 object-cover object-top !rounded-button">
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Avocado Club Sandwich</h3>
+<p class="text-gray-600 mb-4">Fresh avocado, crispy lettuce, tomatoes, and sprouts on artisan multigrain bread</p>
+<div class="text-center">
+<span class="text-2xl font-bold text-primary">$12.99</span>
+</div>
+</div>
+</div>
+<div class="bg-white !rounded-button shadow-sm hover:shadow-md transition-shadow menu-item" data-category="pizza">
+<img src="https://readdy.ai/api/search-image?query=Margherita%20pizza%20with%20fresh%20basil%20mozzarella%20cheese%20and%20tomato%20sauce%20on%20thin%20crust%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=400&height=300&seq=menu002&orientation=landscape" alt="Margherita Pizza" class="w-full h-48 object-cover object-top !rounded-button">
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Margherita Pizza</h3>
+<p class="text-gray-600 mb-4">Classic pizza with fresh mozzarella, basil, and organic tomato sauce</p>
+<div class="text-center">
+<span class="text-2xl font-bold text-primary">$16.99</span>
+</div>
+</div>
+</div>
+<div class="bg-white !rounded-button shadow-sm hover:shadow-md transition-shadow menu-item" data-category="biryani">
+<img src="https://readdy.ai/api/search-image?query=Colorful%20vegetable%20biryani%20with%20basmati%20rice%20mixed%20vegetables%20and%20aromatic%20spices%20in%20elegant%20serving%20bowl%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=400&height=300&seq=menu003&orientation=landscape" alt="Vegetable Biryani" class="w-full h-48 object-cover object-top !rounded-button">
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Vegetable Biryani</h3>
+<p class="text-gray-600 mb-4">Fragrant basmati rice with seasonal vegetables and traditional spices</p>
+<div class="text-center">
+<span class="text-2xl font-bold text-primary">$14.99</span>
+</div>
+</div>
+</div>
+<div class="bg-white !rounded-button shadow-sm hover:shadow-md transition-shadow menu-item" data-category="burger">
+<img src="https://readdy.ai/api/search-image?query=Plant-based%20burger%20with%20quinoa%20patty%20fresh%20lettuce%20tomato%20and%20avocado%20on%20whole%20wheat%20bun%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=400&height=300&seq=menu004&orientation=landscape" alt="Quinoa Power Burger" class="w-full h-48 object-cover object-top !rounded-button">
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Quinoa Power Burger</h3>
+<p class="text-gray-600 mb-4">Protein-rich quinoa patty with fresh vegetables on whole wheat bun</p>
+<div class="text-center">
+<span class="text-2xl font-bold text-primary">$13.99</span>
+</div>
+</div>
+</div>
+<div class="bg-white !rounded-button shadow-sm hover:shadow-md transition-shadow menu-item" data-category="sandwich">
+<img src="https://readdy.ai/api/search-image?query=Mediterranean%20wrap%20sandwich%20with%20hummus%20grilled%20vegetables%20and%20fresh%20herbs%20in%20whole%20wheat%20tortilla%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=400&height=300&seq=menu005&orientation=landscape" alt="Mediterranean Wrap" class="w-full h-48 object-cover object-top !rounded-button">
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Mediterranean Wrap</h3>
+<p class="text-gray-600 mb-4">Grilled vegetables, hummus, and fresh herbs in a whole wheat wrap</p>
+<div class="text-center">
+<span class="text-2xl font-bold text-primary">$11.99</span>
+</div>
+</div>
+</div>
+<div class="bg-white !rounded-button shadow-sm hover:shadow-md transition-shadow menu-item" data-category="pizza">
+<img src="https://readdy.ai/api/search-image?query=Veggie%20supreme%20pizza%20with%20bell%20peppers%20mushrooms%20olives%20red%20onions%20and%20cheese%20on%20crispy%20crust%2C%20clean%20white%20background%2C%20professional%20food%20photography&width=400&height=300&seq=menu006&orientation=landscape" alt="Veggie Supreme Pizza" class="w-full h-48 object-cover object-top !rounded-button">
+<div class="p-6">
+<h3 class="text-xl font-semibold mb-2">Veggie Supreme Pizza</h3>
+<p class="text-gray-600 mb-4">Loaded with bell peppers, mushrooms, olives, and red onions</p>
+<div class="text-center">
+<span class="text-2xl font-bold text-primary">$18.99</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-white">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12 fade-in">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">What Our Customers Say</h2>
+<p class="text-lg text-gray-600">Real reviews from real customers</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="bg-gray-50 p-6 !rounded-button fade-in">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 bg-primary text-white !rounded-button flex items-center justify-center font-semibold mr-4">
+SJ
+</div>
+<div>
+<h4 class="font-semibold">Sarah Johnson</h4>
+<div class="flex text-secondary">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+<p class="text-gray-600">"Amazing food quality and super fresh ingredients! The avocado sandwich is my absolute favorite. Delivery is always on time too."</p>
+</div>
+<div class="bg-gray-50 p-6 !rounded-button fade-in">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 bg-primary text-white !rounded-button flex items-center justify-center font-semibold mr-4">
+MC
+</div>
+<div>
+<h4 class="font-semibold">Mike Chen</h4>
+<div class="flex text-secondary">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+</div>
+</div>
+</div>
+<p class="text-gray-600">"Best vegetarian restaurant in town! The quinoa burger exceeded my expectations. Great portion sizes and reasonable prices."</p>
+</div>
+<div class="bg-gray-50 p-6 !rounded-button fade-in">
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 bg-primary text-white !rounded-button flex items-center justify-center font-semibold mr-4">
+LM
+</div>
+<div>
+<h4 class="font-semibold">Lisa Martinez</h4>
+<div class="flex text-secondary">
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-fill"></i>
+<i class="ri-star-line"></i>
+</div>
+</div>
+</div>
+<p class="text-gray-600">"Love their commitment to sustainability! The packaging is eco-friendly and the food tastes incredible. Highly recommend the biryani."</p>
+</div>
+</div>
+</div>
+</section>
+<section id="contact" class="py-20 bg-gray-50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-12 fade-in">
+<h2 class="text-4xl font-bold text-gray-900 mb-4">Visit Us Today</h2>
+<p class="text-lg text-gray-600">Find us at our location or get in touch</p>
+</div>
+<div class="grid lg:grid-cols-2 gap-12">
+<div class="fade-in">
+<div class="bg-white p-8 !rounded-button shadow-sm">
+<div class="grid md:grid-cols-2 gap-8">
+<div class="text-center">
+<div class="w-12 h-12 bg-primary text-white !rounded-button flex items-center justify-center mx-auto mb-4">
+<i class="ri-map-pin-line text-xl"></i>
+</div>
+<h4 class="font-semibold mb-2">Address</h4>
+<p class="text-gray-600">123 Green Street<br>Downtown District<br>New York, NY 10001</p>
+</div>
+<div class="text-center">
+<div class="w-12 h-12 bg-primary text-white !rounded-button flex items-center justify-center mx-auto mb-4">
+<i class="ri-phone-line text-xl"></i>
+</div>
+<h4 class="font-semibold mb-2">Phone</h4>
+<p class="text-gray-600">(555) 123-4567</p>
+</div>
+<div class="text-center">
+<div class="w-12 h-12 bg-primary text-white !rounded-button flex items-center justify-center mx-auto mb-4">
+<i class="ri-mail-line text-xl"></i>
+</div>
+<h4 class="font-semibold mb-2">Email</h4>
+<p class="text-gray-600">hello@healthyvegoutlet.com</p>
+</div>
+<div class="text-center">
+<div class="w-12 h-12 bg-primary text-white !rounded-button flex items-center justify-center mx-auto mb-4">
+<i class="ri-time-line text-xl"></i>
+</div>
+<h4 class="font-semibold mb-2">Hours</h4>
+<p class="text-gray-600">Mon-Sun<br>9:00 AM - 10:00 PM</p>
+</div>
+</div>
+</div>
+</div>
+<div class="fade-in">
+<div class="bg-gray-200 h-96 !rounded-button overflow-hidden" style="background-image: url('https://public.readdy.ai/gen_page/map_placeholder_1280x720.png'); background-size: cover; background-position: center;"></div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-primary">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<div class="fade-in">
+<h2 class="text-4xl font-bold text-white mb-4">Ready to Order?</h2>
+<p class="text-xl text-green-100 mb-8">Join thousands of satisfied customers and taste the difference of fresh, healthy vegetarian cuisine.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-white text-primary px-8 py-4 !rounded-button font-semibold whitespace-nowrap hover:bg-gray-100 transition-colors" id="orderNowBtn">Order Now</button>
+<button class="border-2 border-white text-white px-8 py-4 !rounded-button font-semibold whitespace-nowrap hover:bg-white hover:text-primary transition-colors" id="viewMenuBtn">View Full Menu</button>
+</div>
+</div>
+</div>
+</section>
+<footer class="bg-gray-900 text-white py-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+<div>
+<div class="flex items-center space-x-2 mb-4">
+<span class="font-['Pacifico'] text-2xl">Veg</span>
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-leaf-line text-primary text-xl"></i>
+</div>
+</div>
+<p class="text-gray-400 mb-4">Fresh, healthy, and delicious vegetarian cuisine delivered to your doorstep.</p>
+<div class="flex space-x-4">
+<a href="#" class="text-gray-400 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-facebook-fill"></i>
+</div>
+</a>
+<a href="#" class="text-gray-400 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-twitter-fill"></i>
+</div>
+</a>
+<a href="#" class="text-gray-400 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-instagram-fill"></i>
+</div>
+</a>
+<a href="#" class="text-gray-400 hover:text-primary transition-colors">
+<div class="w-6 h-6 flex items-center justify-center">
+<i class="ri-linkedin-fill"></i>
+</div>
+</a>
+</div>
+</div>
+<div>
+<h4 class="font-semibold mb-4">Quick Links</h4>
+<ul class="space-y-2">
+<li><a href="#home" class="text-gray-400 hover:text-primary transition-colors">Home</a></li>
+<li><a href="#menu" class="text-gray-400 hover:text-primary transition-colors">Menu</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">About</a></li>
+<li><a href="#contact" class="text-gray-400 hover:text-primary transition-colors">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold mb-4">Categories</h4>
+<ul class="space-y-2">
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Sandwiches</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Pizzas</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Biryani</a></li>
+<li><a href="#" class="text-gray-400 hover:text-primary transition-colors">Burgers</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-semibold mb-4">Newsletter</h4>
+<p class="text-gray-400 mb-4">Subscribe for updates and special offers</p>
+<div class="flex gap-2">
+<input type="email" placeholder="Your email" class="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 !rounded-button text-sm" id="newsletterEmail">
+<button class="bg-primary text-white px-4 py-2 !rounded-button whitespace-nowrap" id="subscribeBtn">
+<div class="w-5 h-5 flex items-center justify-center">
+<i class="ri-send-plane-line"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="border-t border-gray-800 pt-8 text-center">
+<p class="text-gray-400">&copy; 2024 Healthy Veg Outlet. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script id="searchSystem">
+document.addEventListener('DOMContentLoaded', function() {
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const menuItems = document.querySelectorAll('.menu-item');
+function performSearch() {
+const query = searchInput.value.toLowerCase().trim();
+let foundItems = 0;
+menuItems.forEach(item => {
+const title = item.querySelector('h3').textContent.toLowerCase();
+const description = item.querySelector('p').textContent.toLowerCase();
+if (query === '' || title.includes(query) || description.includes(query)) {
+item.style.display = 'block';
+foundItems++;
+} else {
+item.style.display = 'none';
+}
+});
+if (query !== '' && foundItems === 0) {
+showNotification('No dishes found matching your search');
+} else if (query !== '' && foundItems > 0) {
+showNotification(`Found ${foundItems} dish${foundItems > 1 ? 'es' : ''}`);
+document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+}
+}
+if (searchBtn) {
+searchBtn.addEventListener('click', performSearch);
+}
+if (searchInput) {
+searchInput.addEventListener('keyup', function(e) {
+if (e.key === 'Enter') {
+performSearch();
+}
+});
+searchInput.addEventListener('input', function() {
+if (this.value === '') {
+menuItems.forEach(item => {
+item.style.display = 'block';
+});
+}
+});
+}
+});
+</script>
+<script id="filterSystem">
+document.addEventListener('DOMContentLoaded', function() {
+const filterBtns = document.querySelectorAll('.filter-btn');
+const menuItems = document.querySelectorAll('.menu-item');
+const categoryCards = document.querySelectorAll('.category-card');
+function filterMenu(category) {
+menuItems.forEach(item => {
+if (category === 'all' || item.getAttribute('data-category') === category) {
+item.style.display = 'block';
+} else {
+item.style.display = 'none';
+}
+});
+filterBtns.forEach(btn => {
+if (btn.getAttribute('data-filter') === category) {
+btn.classList.add('active', 'bg-primary', 'text-white');
+btn.classList.remove('bg-white', 'text-gray-700');
+} else {
+btn.classList.remove('active', 'bg-primary', 'text-white');
+btn.classList.add('bg-white', 'text-gray-700');
+}
+});
+}
+filterBtns.forEach(btn => {
+btn.addEventListener('click', function() {
+const category = this.getAttribute('data-filter');
+filterMenu(category);
+});
+});
+categoryCards.forEach(card => {
+card.addEventListener('click', function() {
+const category = this.getAttribute('data-category');
+filterMenu(category);
+document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+});
+});
+});
+</script>
+<script id="contactButtonSystem">
+document.addEventListener('DOMContentLoaded', function() {
+const contactBtn = document.getElementById('contactBtn');
+contactBtn.addEventListener('click', function() {
+document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+});
+});
+</script>
+<script id="notificationSystem">
+function showNotification(message) {
+const notification = document.getElementById('notification');
+notification.textContent = message;
+notification.classList.add('show');
+setTimeout(() => {
+notification.classList.remove('show');
+}, 3000);
+}
+document.addEventListener('DOMContentLoaded', function() {
+const subscribeBtn = document.getElementById('subscribeBtn');
+const newsletterEmail = document.getElementById('newsletterEmail');
+subscribeBtn.addEventListener('click', function() {
+const email = newsletterEmail.value;
+if (email && email.includes('@')) {
+showNotification('Successfully subscribed to newsletter!');
+newsletterEmail.value = '';
+} else {
+showNotification('Please enter a valid email address');
+}
+});
+});
+</script>
+<script id="animationSystem">
+document.addEventListener('DOMContentLoaded', function() {
+const observerOptions = {
+threshold: 0.1,
+rootMargin: '0px 0px -50px 0px'
+};
+const observer = new IntersectionObserver(function(entries) {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+}
+});
+}, observerOptions);
+document.querySelectorAll('.fade-in').forEach(el => {
+observer.observe(el);
+});
+});
+</script>
+<script id="mobileMenuSystem">
+document.addEventListener('DOMContentLoaded', function() {
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+const closeMobileMenu = document.getElementById('closeMobileMenu');
+const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+function openMobileMenu() {
+mobileMenu.classList.remove('translate-x-full');
+mobileMenuOverlay.classList.remove('opacity-0', 'pointer-events-none');
+mobileMenuIcon.className = 'ri-close-line text-xl';
+document.body.style.overflow = 'hidden';
+}
+function closeMobileMenuFunc() {
+mobileMenu.classList.add('translate-x-full');
+mobileMenuOverlay.classList.add('opacity-0', 'pointer-events-none');
+mobileMenuIcon.className = 'ri-menu-line text-xl';
+document.body.style.overflow = '';
+}
+mobileMenuBtn.addEventListener('click', function() {
+if (mobileMenu.classList.contains('translate-x-full')) {
+openMobileMenu();
+} else {
+closeMobileMenuFunc();
+}
+});
+closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+mobileMenuOverlay.addEventListener('click', closeMobileMenuFunc);
+mobileNavLinks.forEach(link => {
+link.addEventListener('click', closeMobileMenuFunc);
+});
+document.addEventListener('keydown', function(e) {
+if (e.key === 'Escape' && !mobileMenu.classList.contains('translate-x-full')) {
+closeMobileMenuFunc();
+}
+});
+});
+</script>
+<script id="ctaButtonSystem">
+document.addEventListener('DOMContentLoaded', function() {
+const orderNowBtn = document.getElementById('orderNowBtn');
+const viewMenuBtn = document.getElementById('viewMenuBtn');
+orderNowBtn.addEventListener('click', function() {
+showNotification('Redirecting to order page...');
+setTimeout(() => {
+document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+}, 500);
+});
+viewMenuBtn.addEventListener('click', function() {
+document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+});
+});
+</script>
+<script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    })
+    window.shareKey = 'wgww9Mk5jApxUkNfAP1tNg';
+    window.host = 'readdy.ai';
+</script>
+<!-- <script src="https://static.readdy.ai/static/share.js"></script></body> -->
+</html>
